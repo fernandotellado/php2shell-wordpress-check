@@ -14,17 +14,18 @@ PHP published fixes for PHP2Shell in these releases:
 | 8.3 | 8.3.36 |
 | 8.4 | 8.4.27 |
 | 8.5 | 8.5.12 |
+| 8.6 | 8.6.0 (first release of the branch) |
 
 PHP 8.1 and older only got minimal source patches, not official releases. PHP 8.2 stops receiving security fixes on 31 December 2026.
 
-The plugin reads `PHP_VERSION` from the process that is serving the request and compares it with that table. It also reports the PHP SAPI and the value of `session.upload_progress.enabled`, because PHP lists turning it off as the only mitigation for CVE-2026-115560, a third flaw with no fixed release yet.
+The plugin reads `PHP_VERSION` from the process that is serving the request and compares it with that table. It also reports the PHP SAPI and the value of `session.upload_progress.enabled`, because PHP recommended turning it off as an extra mitigation. CVE-2026-115560, a third flaw in the same area, was fixed on 19 November 2026 in PHP 8.2.36, 8.3.37, 8.4.28 and 8.5.13 (PHP 8.6.0 includes the fix too), and those releases turn the setting off by default.
 
 ## Results
 
 | Your PHP | Site Health result |
 |----------|--------------------|
 | Equal to or newer than the fixed release of its branch | Good |
-| A branch newer than 8.5 | Good |
+| A branch newer than 8.6 | Good |
 | Lower than the fixed release of its branch | Recommended |
 | 8.1 or older | Recommended |
 | A pre-release build | Recommended |
@@ -38,7 +39,7 @@ The "lower than the fixed release" result is deliberately not a verdict. Debian 
 
 - The site runs PHP as an Apache module (`mod_php`), which PHP considers the most exposed setup.
 - A `.user.ini` in the WordPress root or in `wp-admin` sets `session.upload_progress.enabled`. PHP warns that `.user.ini` does not take effect in time for this mitigation, even though `ini_get()` would report it as applied. Only those two locations are read.
-- `session.upload_progress.enabled` is on (the PHP default).
+- `session.upload_progress.enabled` is on (the PHP default before the releases of 19 November 2026).
 - The branch is 8.2 and its end of support is close or past.
 
 ## What it does not do
@@ -93,6 +94,11 @@ Nothing leaves your server. The plugin makes no HTTP requests, creates no option
 The plugin is in English and includes a Spanish (es_ES) translation. The `.pot` file is in `languages/` if you want to add another one.
 
 ## Changelog
+
+### 1.0.1
+
+- PHP 8.6 added to the table of fixed releases: 8.6.0, the first release of the branch, includes the PHP2Shell fixes.
+- The note about session.upload_progress.enabled now says that CVE-2026-115560 was fixed on 19 November 2026 and that the fixed releases turn the setting off by default.
 
 ### 1.0.0
 
