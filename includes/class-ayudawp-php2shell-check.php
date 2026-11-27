@@ -25,6 +25,8 @@ class Ayudawp_Php2shell_Check {
 	/**
 	 * First release of each PHP branch with the fixes for CVE-2026-109618 and
 	 * CVE-2026-109619, from the PHP security advisory of 21 October 2026.
+	 * PHP 8.6.0, the first release of its branch (19 November 2026), already
+	 * includes them.
 	 *
 	 * @var array
 	 */
@@ -33,6 +35,7 @@ class Ayudawp_Php2shell_Check {
 		'8.3' => '8.3.36',
 		'8.4' => '8.4.27',
 		'8.5' => '8.5.12',
+		'8.6' => '8.6.0',
 	);
 
 	/**
@@ -473,7 +476,7 @@ class Ayudawp_Php2shell_Check {
 
 		if ( true === $facts['upload_progress'] ) {
 			$notes[] = self::p(
-				__( 'The setting session.upload_progress.enabled is on, which is the PHP default. Turning it off in php.ini or in the PHP-FPM pool is an extra mitigation recommended by PHP, and the only one it lists for CVE-2026-115560, a third flaw that has no fixed release yet. It does not replace updating PHP, and on shared hosting only your host can apply it.', 'php2shell-wordpress-check' )
+				__( 'The setting session.upload_progress.enabled is on. PHP recommended turning it off as an extra mitigation, and the releases of 19 November 2026 that fix CVE-2026-115560 (8.2.36, 8.3.37, 8.4.28 and 8.5.13) turn it off by default. If it is still on, check whether your php.ini or PHP-FPM pool turns it on, or whether your PHP is older than those releases. It does not replace updating PHP, and on shared hosting only your host can change it.', 'php2shell-wordpress-check' )
 			);
 		}
 
